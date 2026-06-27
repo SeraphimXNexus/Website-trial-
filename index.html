@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urlott Login</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+  body {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at center, #0a0a1a, #000);
+    padding: 20px;
+  }
+.card {
+    width: 380px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    overflow: hidden; /* para mag-curve yung cover image */
+  }
+ /* COVER IMAGE SA TAAS - DITO MO LAGAY PIC MO */
+.cover {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    padding: 30px 20px;
+    text-align: center;
+    color: #fff;
+    min-height: 180px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+.cover img {
+    max-width: 120px; /* Palitan mo size kung need */
+    margin-bottom: 12px;
+  }
+.cover h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.cover p { font-size: 12px; opacity: 0.9; }
+
+.form-body {
+    padding: 24px;
+    background: #fff;
+  }
+.input-group { margin-bottom: 14px; position: relative; }
+.input-group input {
+    width: 100%; padding: 12px 40px 12px 40px; border-radius: 8px;
+    border: 1px solid #ddd; background: #f9f9f9; color: #333; font-size: 13px;
+    outline: none; transition: 0.2s;
+  }
+.input-group input:focus { border-color: #7c3aed; background: #fff; }
+.input-group.icon {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: #888; font-size: 14px;
+  }
+.input-group.eye {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    color: #888; cursor: pointer; font-size: 14px;
+  }
+.btn {
+    width: 100%; padding: 12px; border: none; border-radius: 8px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
+    transition: 0.3s; margin-top: 4px;
+  }
+.btn:hover { opacity: 0.9; box-shadow: 0 4px 15px rgba(124,58,237,0.4); }
+.btn-small {
+    padding: 10px 14px; font-size: 12px; width: auto;
+  }
+.link { text-align: center; font-size: 12px; color: #666; margin-top: 14px; }
+.link a { color: #7c3aed; text-decoration: none; font-weight: 600; cursor: pointer; }
+.link a:hover { text-decoration: underline; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row input { flex: 1; }
+.captcha-box {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #f3f3f3; border-radius: 8px; padding: 10px 12px;
+  }
+.captcha { font-weight: 700; letter-spacing: 2px; color: #7c3aed; font-size: 16px; user-select: none; }
+.hidden { display: none; }
+.error { color: #dc2626; font-size: 11px; margin-top: 4px; }
+.success { color: #16a34a; font-size: 11px; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- COVER IMAGE SA TAAS - PALITAN MO SRC -->
+    <div class="cover">
+      <!-- DITO MO ILAGAY YUNG IMAGE MO. Example: logo, icon, illustration -->
+      <img src="YOUR-COVER-IMAGE.png" alt="Cover">
+      <h2>Urlott System</h2>
+      <p>Secure Admin Portal</p>
+    </div>
+
+    <div class="form-body">
+
+      
+      <div id="loginForm">
+        <div class="input-group">
+          <span class="icon"></span>
+          <input type="tel" id="loginPhone" placeholder="Phone Number">
+        </div>
+        <div class="input-group">
+          <span class="icon"></span>
+          <input type="password" id="loginPass" placeholder="Password">
+          <span class="eye" onclick="togglePass('loginPass', this)">👁️</span>
+        </div>
+        <div class="input-group">
+          <div class="captcha-box">
+            <span>CAPTCHA: <span class="captcha" id="loginCaptchaQ"></span></span>
+            <input type="text" id="loginCaptchaA" placeholder="Answer" style="width:80px; padding:6px; text-align:center;">
+          </div>
+        </div>
+        <p class="error" id="loginError"></p>
+        <button class="btn" onclick="login()">Login Now</button>
+        <div class="link">
+          <a onclick="show('registerForm')">Register</a> <br>
+          <a onclick="show('forgotForm')">Forgot Password?</a>
+        </div>
+      </div>
+
+      
+      <div id="registerForm" class="hidden">
+        <div class="input-group">
+          <span class="icon"></span>
+          <input type="tel" id="regPhone" placeholder="Phone Number">
+        </div>
+        <div class="input-group">
+          <span class="icon"></span>
+          <input type="password" id="regPass" placeholder="Password">
+        </div>
+        <div class="input-group">
+          <span class="icon"></span>
+          <input type="password" id="regPass2" placeholder="Confirm Password">
+        </div>
+        <div class="input-group">
+          <div class="captcha-box">
+            <span>CAPTCHA: <span class="captcha" id="regCaptchaQ"></span></span>
+            <input type="text" id="regCaptchaA" placeholder="Answer" style="width:80px; padding:6px; text-align:center;">
+          </div>
+        </div>
+        <p class="error" id="regError"></p>
+        <p class="success" id="regSuccess"></p>
+        <button class="btn" onclick="register()">Confirm / Register</button>
+        <div class="link">
+          <a onclick="show('loginForm')">Back to Login</a>
+        </div>
+      </div>
+
+      <!-- FORGOT PASSWORD STEP 1: Phone -->
+      <div id="forgotForm" class="hidden">
+        <div class="input-group">
+          <span class="icon"></span>
+          <input type="tel" id="forgotPhone" placeholder="Phone Number">
+        </div>
+        <p class="error" id="forgotError"></p>
+        <button class="btn" onclick="sendCode()">Confirm & Next</button>
+        <div class="link">
+          <a onclick="show('loginForm')">Back to Login</a>
+        </div>
+      </div>
+
+      <!-- FORGOT PASSWORD STEP 2: Code -->
+      <div id="codeForm" class="hidden">
+        <div class="input-group">
+          <label style="font-size:12px; color:#555;">Confirmation Code</label>
+          <div class="row">
+            <input type="text" id="codeInput" placeholder="Enter 6-digit code">
+            <button class="btn btn-small" onclick="sendCode()">Send</button>
+          </div>
+          <p style="font-size:10px; color:#888; margin-top:4px;">Demo code: 123456</p>
+        </div>
+        <p class="error" id="codeError"></p>
+        <button class="btn" onclick="verifyCode()">Verify</button>
+      </div>
+
+      <!-- FORGOT PASSWORD STEP 3: New Pass -->
+      <div id="resetForm" class="hidden">
+        <div class="input-group">
+          <span class="icon"></span>
+          <input type="password" id="newPass" placeholder="New Password">
+        </div>
+        <div class="input-group">
+          <span class="icon"></span>
+          <input type="password" id="newPass2" placeholder="Confirm Password">
+        </div>
+        <p class="error" id="resetError"></p>
+        <p class="success" id="resetSuccess"></p>
+        <button class="btn" onclick="resetPass()">Confirm</button>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  // TEMP DATA LANG - MAWAWALA PAG REFRESH
+  let users = {};
+  let tempPhone = '';
+  let tempCode = '123456';
+
+  function genCaptcha(id) {
+    const a = Math.floor(Math.random() * 10);
+    const b = Math.floor(Math.random() * 10);
+    document.getElementById(id).textContent = `${a} + ${b}`;
+    document.getElementById(id).dataset.ans = a + b;
+  }
+
+  function show(id) {
+    document.querySelectorAll('.form-body > div').forEach(d => d.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    document.querySelectorAll('.error,.success').forEach(p => p.textContent = '');
+    if(id === 'loginForm') genCaptcha('loginCaptchaQ');
+    if(id === 'registerForm') genCaptcha('regCaptchaQ');
+  }
+
+  function togglePass(id, el) {
+    const input = document.getElementById(id);
+    input.type = input.type === 'password'? 'text' : 'password';
+    el.textContent = input.type === 'password'? '👁️' : '🙈';
+  }
+
+  function register() {
+    const phone = document.getElementById('regPhone').value.trim();
+    const pass = document.getElementById('regPass').value;
+    const pass2 = document.getElementById('regPass2').value;
+    const ans = document.getElementById('regCaptchaA').value;
+    const err = document.getElementById('regError');
+    const ok = document.getElementById('regSuccess');
+    err.textContent = ''; ok.textContent = '';
+
+    if(!phone ||!pass) return err.textContent = 'Fill all fields';
+    if(pass!== pass2) return err.textContent = 'Passwords do not match';
+    if(ans!= document.getElementById('regCaptchaQ').dataset.ans) return err.textContent = 'Wrong CAPTCHA';
+    if(users[phone]) return err.textContent = 'Phone already registered';
+
+    users[phone] = pass;
+    ok.textContent = 'Registration successful!';
+    setTimeout(() => show('loginForm'), 1500);
+  }
+
+  function login() {
+    const phone = document.getElementById('loginPhone').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    const ans = document.getElementById('loginCaptchaA').value;
+    const err = document.getElementById('loginError');
+    err.textContent = '';
+
+    if(ans!= document.getElementById('loginCaptchaQ').dataset.ans) return err.textContent = 'Wrong CAPTCHA';
+    if(!users[phone] || users[phone]!== pass) return err.textContent = 'Invalid phone or password';
+    alert('Login Successful! Welcome ' + phone);
+  }
+
+  function sendCode() {
+    const phone = document.getElementById('forgotPhone').value.trim() || tempPhone;
+    if(!users[phone]) return document.getElementById('forgotError').textContent = 'Phone not found';
+    tempPhone = phone;
+    alert('Demo Code Sent: ' + tempCode);
+    show('codeForm');
+  }
+
+  function verifyCode() {
+    const code = document.getElementById('codeInput').value.trim();
+    if(code!== tempCode) return document.getElementById('codeError').textContent = 'Invalid code';
+    show('resetForm');
+  }
+
+  function resetPass() {
+    const p1 = document.getElementById('newPass').value;
+    const p2 = document.getElementById('newPass2').value;
+    const err = document.getElementById('resetError');
+    const ok = document.getElementById('resetSuccess');
+    err.textContent = ''; ok.textContent = '';
+
+    if(p1!== p2) return err.textContent = 'Passwords do not match';
+    if(!p1) return err.textContent = 'Enter new password';
+
+    users[tempPhone] = p1;
+    ok.textContent = 'Password changed successfully!';
+    setTimeout(() => show('loginForm'), 1500);
+  }
+
+  show('loginForm');
+</script>
+</body>
+</html>
