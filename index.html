@@ -3,282 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Urlott Login</title>
+<title>Urlott Creator</title>
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
   body {
-    min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at center, #0a0a1a, #000);
-    padding: 20px;
-  }
-.card {
-    width: 380px;
-    background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-    overflow: hidden; /* para mag-curve yung cover image */
-  }
- /* COVER IMAGE SA TAAS - DITO MO LAGAY PIC MO */
-.cover {
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
-    padding: 30px 20px;
-    text-align: center;
+    background: #000;
     color: #fff;
-    min-height: 180px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    min-height: 100vh;
   }
-.cover img {
-    max-width: 120px; /* Palitan mo size kung need */
-    margin-bottom: 12px;
+  header {
+    background: linear-gradient(135deg, #8b00ff, #ff00c8);
+    padding: 22px 20px;
+    box-shadow: 0 4px 20px rgba(139, 0, 255, 0.5);
   }
-.cover h2 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-.cover p { font-size: 12px; opacity: 0.9; }
-
-.form-body {
-    padding: 24px;
-    background: #fff;
+  .typewriter {
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    display: inline-block;
   }
-.input-group { margin-bottom: 14px; position: relative; }
-.input-group input {
-    width: 100%; padding: 12px 40px 12px 40px; border-radius: 8px;
-    border: 1px solid #ddd; background: #f9f9f9; color: #333; font-size: 13px;
-    outline: none; transition: 0.2s;
+  .typewriter span {
+    border-right: 2px solid #fff; 
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 2s steps(12) 0s infinite alternate, blink .7s step-end infinite;
   }
-.input-group input:focus { border-color: #7c3aed; background: #fff; }
-.input-group.icon {
-    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-    color: #888; font-size: 14px;
+  @keyframes typing {
+    0% { width: 0 }
+    50% { width: 12ch } 
+    70% { width: 12ch } 
+    100% { width: 0 } 
   }
-.input-group.eye {
-    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-    color: #888; cursor: pointer; font-size: 14px;
+  @keyframes blink {
+    50% { border-color: transparent }
   }
-.btn {
-    width: 100%; padding: 12px; border: none; border-radius: 8px;
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
-    color: #fff; font-weight: 700; font-size: 14px; cursor: pointer;
-    transition: 0.3s; margin-top: 4px;
+  .container {
+    padding: 30px 20px;
   }
-.btn:hover { opacity: 0.9; box-shadow: 0 4px 15px rgba(124,58,237,0.4); }
-.btn-small {
-    padding: 10px 14px; font-size: 12px; width: auto;
+  .profile-pic {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%; 
+    border: 3px solid #a855f7;
+    box-shadow: 0 0 20px #a855f7;
+    object-fit: cover; 
+    margin-bottom: 16px;
   }
-.link { text-align: center; font-size: 12px; color: #666; margin-top: 14px; }
-.link a { color: #7c3aed; text-decoration: none; font-weight: 600; cursor: pointer; }
-.link a:hover { text-decoration: underline; }
-.row { display: flex; gap: 8px; align-items: center; }
-.row input { flex: 1; }
-.captcha-box {
-    display: flex; align-items: center; justify-content: space-between;
-    background: #f3f3f3; border-radius: 8px; padding: 10px 12px;
+  .name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #c084fc;
+    margin-bottom: 8px;
+    text-shadow: 0 0 8px #a855f7;
   }
-.captcha { font-weight: 700; letter-spacing: 2px; color: #7c3aed; font-size: 16px; user-select: none; }
-.hidden { display: none; }
-.error { color: #dc2626; font-size: 11px; margin-top: 4px; }
-.success { color: #16a34a; font-size: 11px; margin-top: 4px; }
+  .bio {
+    font-size: 12px;
+    color: #ccc;
+    max-width: 280px;
+    margin: 0 auto 20px auto;
+    line-height: 1.5;
+  }
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+  .socials a {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+    border-radius: 50%;
+    transition: 0.3s;
+  }
+  .socials a:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #a855f7;
+  }
+  .socials svg {
+    width: 20px;
+    height: 20px;
+    fill: #fff;
+  }
+  footer {
+    margin-top: 30px;
+    font-size: 10px;
+    color: #666;
+    padding-bottom: 20px;
+  }
 </style>
 </head>
 <body>
 
-  <div class="card">
+  <header>
+    <h1 class="typewriter"><span>WELCOME GUYS</span></h1>
+  </header>
 
-    <!-- COVER IMAGE SA TAAS - PALITAN MO SRC -->
-    <div class="cover">
-      <!-- DITO MO ILAGAY YUNG IMAGE MO. Example: logo, icon, illustration -->
-      <img src="YOUR-COVER-IMAGE.png" alt="Cover">
-      <h2>Urlott System</h2>
-      <p>Secure Admin Portal</p>
-    </div>
+  <div class="container">
+    
+    <img src="https://raw.githubusercontent.com/MagicxKiller/Profile/refs/heads/main/snaptik_7527193836662033720_4_v2.jpeg" alt="Profile" class="profile-pic">
+    
+    <div class="name">Urlott Creator</div>
+    
+    <p class="bio"></p>
 
-    <div class="form-body">
+    <div class="socials">
+      
+      <a href="https://tiktok.com/@its_.markii" target="_blank" aria-label="TikTok">
+        <svg viewBox="0 0 24 24"><path d="M12.5 2.0h2.9c.1 1.9 1.3 3.6 3.3 4.3v3.2c-1.2 0-2.3-.4-3.3-1.1v6.7c0 4.1-3.3 7.4-7.4 7.4S0.6 19.2 0.6 15.1 3.9 7.7 8 7.7v3.2c-2.3 0-4.2 1.9-4.2 4.2s1.9 4.2 4.2 4.2 4.2-1.9 4.2-4.2V2.0z"/></svg>
+      </a>
 
       
-      <div id="loginForm">
-        <div class="input-group">
-          <span class="icon"></span>
-          <input type="tel" id="loginPhone" placeholder="Phone Number">
-        </div>
-        <div class="input-group">
-          <span class="icon"></span>
-          <input type="password" id="loginPass" placeholder="Password">
-          <span class="eye" onclick="togglePass('loginPass', this)">👁️</span>
-        </div>
-        <div class="input-group">
-          <div class="captcha-box">
-            <span>CAPTCHA: <span class="captcha" id="loginCaptchaQ"></span></span>
-            <input type="text" id="loginCaptchaA" placeholder="Answer" style="width:80px; padding:6px; text-align:center;">
-          </div>
-        </div>
-        <p class="error" id="loginError"></p>
-        <button class="btn" onclick="login()">Login Now</button>
-        <div class="link">
-          <a onclick="show('registerForm')">Register</a> <br>
-          <a onclick="show('forgotForm')">Forgot Password?</a>
-        </div>
-      </div>
-
-      
-      <div id="registerForm" class="hidden">
-        <div class="input-group">
-          <span class="icon"></span>
-          <input type="tel" id="regPhone" placeholder="Phone Number">
-        </div>
-        <div class="input-group">
-          <span class="icon"></span>
-          <input type="password" id="regPass" placeholder="Password">
-        </div>
-        <div class="input-group">
-          <span class="icon"></span>
-          <input type="password" id="regPass2" placeholder="Confirm Password">
-        </div>
-        <div class="input-group">
-          <div class="captcha-box">
-            <span>CAPTCHA: <span class="captcha" id="regCaptchaQ"></span></span>
-            <input type="text" id="regCaptchaA" placeholder="Answer" style="width:80px; padding:6px; text-align:center;">
-          </div>
-        </div>
-        <p class="error" id="regError"></p>
-        <p class="success" id="regSuccess"></p>
-        <button class="btn" onclick="register()">Confirm / Register</button>
-        <div class="link">
-          <a onclick="show('loginForm')">Back to Login</a>
-        </div>
-      </div>
-
-      <!-- FORGOT PASSWORD STEP 1: Phone -->
-      <div id="forgotForm" class="hidden">
-        <div class="input-group">
-          <span class="icon"></span>
-          <input type="tel" id="forgotPhone" placeholder="Phone Number">
-        </div>
-        <p class="error" id="forgotError"></p>
-        <button class="btn" onclick="sendCode()">Confirm & Next</button>
-        <div class="link">
-          <a onclick="show('loginForm')">Back to Login</a>
-        </div>
-      </div>
-
-      <!-- FORGOT PASSWORD STEP 2: Code -->
-      <div id="codeForm" class="hidden">
-        <div class="input-group">
-          <label style="font-size:12px; color:#555;">Confirmation Code</label>
-          <div class="row">
-            <input type="text" id="codeInput" placeholder="Enter 6-digit code">
-            <button class="btn btn-small" onclick="sendCode()">Send</button>
-          </div>
-          <p style="font-size:10px; color:#888; margin-top:4px;">Demo code: 123456</p>
-        </div>
-        <p class="error" id="codeError"></p>
-        <button class="btn" onclick="verifyCode()">Verify</button>
-      </div>
-
-      <!-- FORGOT PASSWORD STEP 3: New Pass -->
-      <div id="resetForm" class="hidden">
-        <div class="input-group">
-          <span class="icon"></span>
-          <input type="password" id="newPass" placeholder="New Password">
-        </div>
-        <div class="input-group">
-          <span class="icon"></span>
-          <input type="password" id="newPass2" placeholder="Confirm Password">
-        </div>
-        <p class="error" id="resetError"></p>
-        <p class="success" id="resetSuccess"></p>
-        <button class="btn" onclick="resetPass()">Confirm</button>
-      </div>
-
+      <a href="https://www.instagram.com/its._markii?igsh=Ym5ib2trdzl4YWho" target="_blank" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 2a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm6.5-1a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
+      </a>
     </div>
   </div>
 
-<script>
-  // TEMP DATA LANG - MAWAWALA PAG REFRESH
-  let users = {};
-  let tempPhone = '';
-  let tempCode = '123456';
+  <footer>
+    ©2026 Gaming website
+  </footer>
 
-  function genCaptcha(id) {
-    const a = Math.floor(Math.random() * 10);
-    const b = Math.floor(Math.random() * 10);
-    document.getElementById(id).textContent = `${a} + ${b}`;
-    document.getElementById(id).dataset.ans = a + b;
-  }
-
-  function show(id) {
-    document.querySelectorAll('.form-body > div').forEach(d => d.classList.add('hidden'));
-    document.getElementById(id).classList.remove('hidden');
-    document.querySelectorAll('.error,.success').forEach(p => p.textContent = '');
-    if(id === 'loginForm') genCaptcha('loginCaptchaQ');
-    if(id === 'registerForm') genCaptcha('regCaptchaQ');
-  }
-
-  function togglePass(id, el) {
-    const input = document.getElementById(id);
-    input.type = input.type === 'password'? 'text' : 'password';
-    el.textContent = input.type === 'password'? '👁️' : '🙈';
-  }
-
-  function register() {
-    const phone = document.getElementById('regPhone').value.trim();
-    const pass = document.getElementById('regPass').value;
-    const pass2 = document.getElementById('regPass2').value;
-    const ans = document.getElementById('regCaptchaA').value;
-    const err = document.getElementById('regError');
-    const ok = document.getElementById('regSuccess');
-    err.textContent = ''; ok.textContent = '';
-
-    if(!phone ||!pass) return err.textContent = 'Fill all fields';
-    if(pass!== pass2) return err.textContent = 'Passwords do not match';
-    if(ans!= document.getElementById('regCaptchaQ').dataset.ans) return err.textContent = 'Wrong CAPTCHA';
-    if(users[phone]) return err.textContent = 'Phone already registered';
-
-    users[phone] = pass;
-    ok.textContent = 'Registration successful!';
-    setTimeout(() => show('loginForm'), 1500);
-  }
-
-  function login() {
-    const phone = document.getElementById('loginPhone').value.trim();
-    const pass = document.getElementById('loginPass').value;
-    const ans = document.getElementById('loginCaptchaA').value;
-    const err = document.getElementById('loginError');
-    err.textContent = '';
-
-    if(ans!= document.getElementById('loginCaptchaQ').dataset.ans) return err.textContent = 'Wrong CAPTCHA';
-    if(!users[phone] || users[phone]!== pass) return err.textContent = 'Invalid phone or password';
-    alert('Login Successful! Welcome ' + phone);
-  }
-
-  function sendCode() {
-    const phone = document.getElementById('forgotPhone').value.trim() || tempPhone;
-    if(!users[phone]) return document.getElementById('forgotError').textContent = 'Phone not found';
-    tempPhone = phone;
-    alert('Demo Code Sent: ' + tempCode);
-    show('codeForm');
-  }
-
-  function verifyCode() {
-    const code = document.getElementById('codeInput').value.trim();
-    if(code!== tempCode) return document.getElementById('codeError').textContent = 'Invalid code';
-    show('resetForm');
-  }
-
-  function resetPass() {
-    const p1 = document.getElementById('newPass').value;
-    const p2 = document.getElementById('newPass2').value;
-    const err = document.getElementById('resetError');
-    const ok = document.getElementById('resetSuccess');
-    err.textContent = ''; ok.textContent = '';
-
-    if(p1!== p2) return err.textContent = 'Passwords do not match';
-    if(!p1) return err.textContent = 'Enter new password';
-
-    users[tempPhone] = p1;
-    ok.textContent = 'Password changed successfully!';
-    setTimeout(() => show('loginForm'), 1500);
-  }
-
-  show('loginForm');
-</script>
 </body>
 </html>
